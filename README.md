@@ -29,7 +29,7 @@ Roadmap to deploy is:
 - Install Pulumi
 - Setup Pulumi
 - Configure your environment with Alibaba Cloud credentials
-- Modify the local configuration to do what you want
+- Generate the deployment configuration
 - Deploy
 - Point DNS at the gateway load balancer
 - Use the system
@@ -96,13 +96,28 @@ Then set the key in Pulumi config (encrypted):
 pulumi config set --secret trustgraph-ack:dashscope-api-key YOUR_API_KEY
 ```
 
-## Modify the local configuration to do what you want
+## Generate the deployment configuration
 
-You can edit:
-- settings in `Pulumi.STACKNAME.yaml` e.g. Pulumi.ali.yaml
-- change `resources.yaml` with whatever you want to deploy.
-  The resources.yaml file was created using the TrustGraph config portal,
-  so you can re-generate your own.
+Generate `resources.yaml` using the TrustGraph cloud config tool:
+
+```
+npx @trustgraph/cloud-config --platform ali
+```
+
+This fetches the latest stable TrustGraph configuration for ACK from the
+TrustGraph configuration API. To use a specific version:
+
+```
+npx @trustgraph/cloud-config --platform ali --version 2.11
+```
+
+Or to use the latest (possibly unstable) version:
+
+```
+npx @trustgraph/cloud-config --platform ali --latest
+```
+
+## Configure Pulumi settings
 
 The `Pulumi.STACKNAME.yaml` configuration file contains settings for:
 
@@ -206,5 +221,5 @@ Just say yes.
 ## How the config was built
 
 ```
-./update-config ack-k8s 2.6.2
+npx @trustgraph/cloud-config --platform ali
 ```
